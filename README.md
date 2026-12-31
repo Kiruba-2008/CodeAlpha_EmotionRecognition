@@ -1,28 +1,32 @@
-# CodeAlpha Emotion Recognition from Speech
+# Emotion Recognition from Speech
 
 ## Project Overview
-This project is developed as part of the CodeAlpha Machine Learning Internship. It identifies human emotions from speech audio files using machine learning and speech signal processing techniques.
+This project detects human emotions from speech audio using Machine Learning and Deep Learning techniques.
 
-## Project Objectives
-- Recognize emotions from speech audio.
-- Extract meaningful audio features using MFCC.
-- Train a machine learning model to classify emotions.
-- Predict emotions from selected WAV audio files.
+It uses the RAVDESS dataset to classify speech into eight emotion categories.
 
 ## Technologies Used
-- Python 3.12
+- Python
 - NumPy
 - SciPy
 - Scikit-learn
-- Joblib
-- Tkinter
+- TensorFlow
+- CNN (Convolutional Neural Network)
+- SVM (Support Vector Machine)
 
 ## Dataset
 RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song).
 
-The dataset contains speech recordings representing different emotional categories.
+The dataset contains 1,440 audio recordings.
 
-## Emotion Categories
+## Features
+- Audio preprocessing
+- MFCC feature extraction
+- Emotion classification using SVM
+- Emotion classification using CNN
+- Prediction from user-selected WAV audio files
+
+## Supported Emotions
 1. Neutral
 2. Calm
 3. Happy
@@ -32,42 +36,29 @@ The dataset contains speech recordings representing different emotional categori
 7. Disgust
 8. Surprised
 
-## Feature Extraction
-Mel-Frequency Cepstral Coefficients (MFCC) are extracted from audio signals to identify important speech characteristics.
-
-## Machine Learning Algorithm
-Support Vector Machine (SVM) is used to classify the extracted audio features into emotion categories.
-
-## Model Performance
-The SVM model achieved an accuracy of approximately 72.57% based on the project's recorded evaluation.
-
 ## Project Files
-- `emotion_recognition.py` – Trains the emotion recognition model.
-- `predict_emotion.py` – Predicts emotions from selected audio files.
-- `emotion_model.pkl` – Saved trained SVM model.
-- `emotion_labels.json` – Emotion label information.
-- `README.md` – Project documentation.
+- emotion_recognition.py – SVM training
+- predict_emotion.py – SVM prediction
+- cnn_emotion_recognition.py – CNN training
+- predict_emotion_cnn.py – CNN prediction
+- emotion_model.pkl – Trained SVM model
+- emotion_cnn_model.keras – Trained CNN model
+- emotion_normalization.npz – CNN normalization data
+- emotion_labels.json – Emotion labels
 
-## How to Run the Project
+## How to Run
 
-### 1. Train the Model
-Run the following command to train the model:
+Install dependencies:
 
-```bash
-python emotion_recognition.py
-```
+pip install -r requirements.txt
 
-### 2. Predict Emotion
-Run the following command:
+Train CNN model:
 
-```bash
-python predict_emotion.py
-```
+python cnn_emotion_recognition.py
 
-Select a WAV audio file when the file selection window opens. The predicted emotion will be displayed in the terminal.
+Predict emotion:
 
-## Result
-The project extracts speech features and uses the trained SVM model to predict the emotional category of an audio recording.
+python predict_emotion_cnn.py
 
-## Note
-The predictions are experimental and may vary depending on the audio quality and dataset.
+## Internship
+CodeAlpha Machine Learning Internship – Task 2: Emotion Recognition from Speech.
